@@ -1,0 +1,8 @@
+import { ArrowUpRight, Package, Plus } from 'lucide-react'
+import { useOperations } from '../store/OperationsContext'
+
+export default function StockPanel({ onAdd, onView }: { onAdd: () => void; onView: () => void }) {
+  const { inventory, adjustInventory, activeSiteId } = useOperations()
+  const items = inventory.filter(item => item.siteId === activeSiteId).slice(0, 4)
+  return <section className="panel stock-panel"><div className="panel-head compact"><div><h2>Stock levels</h2></div><button className="small-add" onClick={onAdd}><Plus size={14} /> Add item</button></div><div className="stock-list">{items.map(item => { const low = item.quantity <= item.reorderLevel; const level = Math.min(100, Math.round(item.quantity / (item.reorderLevel * 2) * 100)); return <div className="stock-row" key={item.id}><div className="stock-item-icon"><Package size={18} /></div><div className="stock-copy"><strong>{item.name}</strong><small>{item.category}</small></div><div className="stock-meter"><div><span>{item.quantity} {item.unit}</span><small className={low ? 'low' : 'healthy'}>{low ? 'Reorder' : 'In stock'}</small></div><div className="meter-track"><i style={{ width: `${level}%` }} className={low ? 'meter-low' : ''} /></div></div><div className="stock-actions"><button className="stock-receive" onClick={() => adjustInventory(item.id, item.reorderLevel)} title={`Receive ${item.reorderLevel} ${item.unit}`} aria-label={`Receive stock for ${item.name}`}>+</button><button className="stock-issue" onClick={() => adjustInventory(item.id, -1)} title={`Issue 1 ${item.unit}`} aria-label={`Issue stock for ${item.name}`}>−</button></div></div> })}</div><button className="activity-link" onClick={onView}>View inventory <ArrowUpRight size={14} /></button></section>
+}
