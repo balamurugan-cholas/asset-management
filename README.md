@@ -17,7 +17,9 @@ npm run build
 
 ## Deploy
 
-The `main` branch is configured to build and publish to GitHub Pages through GitHub Actions. Push changes to `main`; the workflow builds `dist` and deploys it. The repository's Pages publishing source must be set to **GitHub Actions** once in **Settings → Pages**.
+Run `npm run deploy` to build the app and publish the `dist` folder to the `gh-pages` branch.
+
+In **Settings → Pages**, set the source to **Deploy from a branch**, select **`gh-pages`**, and choose **`/ (root)`**. GitHub will then serve the site at the URL below. The GitHub Actions workflow is retained for automated builds, but `npm run deploy` is the publishing method for this project.
 
 Expected site URL: <https://balamurugan-cholas.github.io/asset-management/>
 
